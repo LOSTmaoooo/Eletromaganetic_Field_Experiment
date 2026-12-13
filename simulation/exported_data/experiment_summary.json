@@ -149,5 +149,27 @@
       "rmse_nT": 10.01
     }
   ],
-  "total_runtime_seconds": 90.34
+  "total_runtime_seconds": 90.34,
+  "comsol64_cross_validation": {
+    "comsol_version": "COMSOL Multiphysics 6.4.0.293 (AC/DC mfnc, Quadratic P2 + Infinite Elements)",
+    "spherical_solid_3d_dofs_approx": 1918450,
+    "spherical_solid_3d_rel_l2_pct": 0.5424,
+    "spherical_solid_3d_rmse_nT": 11.0931,
+    "spheroidal_dofs": 1226327,
+    "confocal_north_longitudinal_rel_l2_pct": 1.0903,
+    "confocal_north_longitudinal_rmse_nT": 20.5498,
+    "confocal_oblique45_longitudinal_rel_l2_pct": 1.1577,
+    "confocal_oblique45_longitudinal_rmse_nT": 21.2445,
+    "confocal_oblique45_transverse_rel_l2_pct": 1.3449,
+    "confocal_oblique45_transverse_rmse_nT": 17.4134,
+    "confocal_oblique45_plane_z9m_rel_l2_pct": 1.0409,
+    "confocal_oblique45_plane_z9m_rmse_nT": 9.0287,
+    "uniform_40mm_vs_confocal_analytical_diff_pct": 14.1208,
+    "uniform_40mm_vs_confocal_analytical_rmse_nT": 259.1297,
+    "sail_dofs": 1415577,
+    "sail_keel_z9m_perturbation_pct": 4.484,
+    "sail_keel_z9m_max_diff_nT": 502.169,
+    "sail_dorsal_z_minus10p5m_perturbation_pct": 82.686,
+    "sail_dorsal_z_minus10p5m_max_diff_nT": 10268.609
+  }
 }
