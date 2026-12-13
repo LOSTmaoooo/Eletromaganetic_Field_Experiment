@@ -1,0 +1,153 @@
+{
+  "spherical_benchmark_convergence": [
+    {
+      "mesh_level": "粗糙网格",
+      "dofs": 5835,
+      "cg_iters": 667,
+      "rmse_nT": 166.3575,
+      "rel_l2_pct": 8.1334
+    },
+    {
+      "mesh_level": "中等网格",
+      "dofs": 19429,
+      "cg_iters": 802,
+      "rmse_nT": 82.0359,
+      "rel_l2_pct": 4.0108
+    },
+    {
+      "mesh_level": "精细网格",
+      "dofs": 59339,
+      "cg_iters": 891,
+      "rmse_nT": 33.8032,
+      "rel_l2_pct": 1.6527
+    },
+    {
+      "mesh_level": "加密网格",
+      "dofs": 119089,
+      "cg_iters": 1022,
+      "rmse_nT": 20.2612,
+      "rel_l2_pct": 0.9906
+    }
+  ],
+  "confocal_geometry": {
+    "a2_outer_m": 40.0,
+    "b2_outer_m": 4.5,
+    "a1_inner_confocal_m": 39.9955197490919,
+    "b1_inner_confocal_m": 4.46,
+    "focal_distance_f_m": 39.7460689880144,
+    "xi_1_inner": 1.006276111510618,
+    "xi_2_outer": 1.0063888333727335,
+    "equatorial_thickness_m": 0.04,
+    "polar_thickness_m": 0.0044802509081023345
+  },
+  "dipole_polarizability_m3": {
+    "alpha_longitudinal_m3": 876.1457990689167,
+    "alpha_transverse_m3": 259.35528585289296,
+    "anisotropy_ratio": 3.378168276723957
+  },
+  "spheroidal_cross_validation": {
+    "dofs_confocal_volume": 69481,
+    "dofs_shielding_bc": 65397,
+    "north_longitudinal_rel_l2_pct": 1.9179,
+    "north_longitudinal_rmse_nT": 36.1475,
+    "oblique45_longitudinal_confocal_rel_l2_pct": 1.674,
+    "oblique45_longitudinal_confocal_rmse_nT": 30.7195,
+    "oblique45_longitudinal_uniform_shielding_diff_pct": 13.3336,
+    "oblique45_transverse_confocal_rel_l2_pct": 3.004,
+    "plane_z9m_rel_l2_pct": 2.6047,
+    "plane_z9m_rmse_nT": 22.5929
+  },
+  "attitude_environment_peaks": {
+    "heading_0deg_max_dB_nT": 6209.05,
+    "heading_30deg_max_dB_nT": 6015.08,
+    "heading_45deg_max_dB_nT": 5892.7,
+    "heading_60deg_max_dB_nT": 5858.59,
+    "heading_90deg_max_dB_nT": 5904.79,
+    "inc_0deg_max_dB_nT": 5470.76,
+    "inc_30deg_max_dB_nT": 6150.55,
+    "inc_45deg_max_dB_nT": 6209.05,
+    "inc_60deg_max_dB_nT": 6229.4,
+    "inc_90deg_max_dB_nT": 6269.38
+  },
+  "sail_superstructure_effect": {
+    "keel_z9m_relative_perturbation_pct": 7.65,
+    "keel_z9m_max_local_diff_nT": 731.886,
+    "dorsal_z_minus10p5m_relative_perturbation_pct": 127.984,
+    "dorsal_z_minus10p5m_max_local_diff_nT": 14302.055
+  },
+  "coil_uniformity_study": [
+    {
+      "coil_scale_factor": 0.56,
+      "coil_Lx_m": 56.0,
+      "mean_uniformity_pct": 79.75,
+      "min_uniformity_pct": 18.45,
+      "induced_field_accuracy_pct": 84.1,
+      "rel_l2_error_pct": 15.9,
+      "rmse_nT": 309.2
+    },
+    {
+      "coil_scale_factor": 0.65,
+      "coil_Lx_m": 65.0,
+      "mean_uniformity_pct": 88.86,
+      "min_uniformity_pct": 46.74,
+      "induced_field_accuracy_pct": 89.44,
+      "rel_l2_error_pct": 10.56,
+      "rmse_nT": 205.35
+    },
+    {
+      "coil_scale_factor": 0.76,
+      "coil_Lx_m": 76.0,
+      "mean_uniformity_pct": 93.78,
+      "min_uniformity_pct": 77.75,
+      "induced_field_accuracy_pct": 92.57,
+      "rel_l2_error_pct": 7.43,
+      "rmse_nT": 144.39
+    },
+    {
+      "coil_scale_factor": 0.88,
+      "coil_Lx_m": 88.0,
+      "mean_uniformity_pct": 95.57,
+      "min_uniformity_pct": 84.44,
+      "induced_field_accuracy_pct": 95.32,
+      "rel_l2_error_pct": 4.68,
+      "rmse_nT": 91.08
+    },
+    {
+      "coil_scale_factor": 1.02,
+      "coil_Lx_m": 102.0,
+      "mean_uniformity_pct": 97.04,
+      "min_uniformity_pct": 88.98,
+      "induced_field_accuracy_pct": 97.37,
+      "rel_l2_error_pct": 2.63,
+      "rmse_nT": 51.21
+    },
+    {
+      "coil_scale_factor": 1.25,
+      "coil_Lx_m": 125.0,
+      "mean_uniformity_pct": 98.34,
+      "min_uniformity_pct": 94.47,
+      "induced_field_accuracy_pct": 98.72,
+      "rel_l2_error_pct": 1.28,
+      "rmse_nT": 24.97
+    },
+    {
+      "coil_scale_factor": 1.6,
+      "coil_Lx_m": 160.0,
+      "mean_uniformity_pct": 99.05,
+      "min_uniformity_pct": 97.32,
+      "induced_field_accuracy_pct": 99.24,
+      "rel_l2_error_pct": 0.76,
+      "rmse_nT": 14.84
+    },
+    {
+      "coil_scale_factor": 2.05,
+      "coil_Lx_m": 205.0,
+      "mean_uniformity_pct": 99.4,
+      "min_uniformity_pct": 98.42,
+      "induced_field_accuracy_pct": 99.49,
+      "rel_l2_error_pct": 0.51,
+      "rmse_nT": 10.01
+    }
+  ],
+  "total_runtime_seconds": 90.34
+}

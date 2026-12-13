@@ -1,94 +1,97 @@
 # 基于椭球壳模型与数值仿真方法的潜艇空间磁场分布研究
 
-> **电磁场课程论文项目（选题 6）**  
-> 基于共焦长旋转椭球壳严格解析模型（Python）与三维有限元数值仿真（COMSOL Multiphysics / Ansys Maxwell）的潜艇地磁感应空间磁场分布研究。
+> **电磁场课程论文完整工程仓库（选题 6 —— 全部阶段已完成）**  
+> 基于共焦长旋转椭球壳严格解析解、三维约化标量磁位有限元（3D-FEM / COMSOL `mfnc` 同步架构）与三维地磁模拟线圈非均匀场耦合的潜艇地磁感应空间磁场分布研究。
+
+![潜艇长椭球壳解析解与三维有限元交叉验证](paper/figures/fig03_spheroidal_longitudinal_transverse_validation.png)
 
 ---
 
-## 1. 项目简介
+## 1. 核心交付文档导航
 
-高磁导率铁磁性潜艇壳体在地磁场中磁化后会产生显著的空间感应磁场（磁异常）。本项目围绕课程选题 6（核心参考文献：《地磁模拟法测量舰船感应磁场的数值模拟》），采用 **“理论解析建模 + 有限元数值仿真 + 交叉验证与工程多工况分析”** 的技术路线开展研究：
-
-1. **解析建模线**：在长椭球坐标系 $(\xi, \eta, \varphi)$ 下建立共焦铁磁椭球壳静磁标量位拉普拉斯边值问题，分解纵向轴对称磁化（$m=0$）与横向磁化（$m=1$）求解空间任意点三维感应磁场（同时包含均匀球壳退化基准解）。
-2. **数值仿真线**：利用 COMSOL Multiphysics（`磁场，无电流 mfnc` 接口 + 约化场 + 无限元域 + 薄层过渡边界/实体薄壳对比）或 Ansys Maxwell 构建潜艇椭球壳及带指挥台围壳扩展模型。
-3. **验证与拓展**：在统一几何与地磁基准参数下完成解析解与有限元解的定量误差评估，系统分析**航向角、地磁倾角、相对磁导率、长细比、探测深度、局部上层建筑（围壳）及背景模拟场均匀度**对潜艇空间磁场特征的影响规律。
-
-完整的阶段推进计划、基准参数设计及团队分工详见 **[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)**。
+| 交付物类别 | 文件链接 | 内容简介 |
+| :--- | :--- | :--- |
+| **项目研究报告（课程论文终稿）** | **[paper/PROJECT_REPORT.md](paper/PROJECT_REPORT.md)** | 含中英文摘要、严格解析推导、三维约化磁位有限元方法、交叉验证定量误差表、全套 8 幅实验图与参考文献 |
+| **全流程教学讲义（理论 + COMSOL + Python）** | **[docs/TEACHING_TUTORIAL.md](docs/TEACHING_TUTORIAL.md)** | 五讲完整教程：物理与坐标系、长椭球拉普拉斯手把手推导、薄壳有限元变分原理、COMSOL GUI 七步实操与 Python 演练 |
+| **COMSOL 一键自动建模脚本** | **[simulation/comsol/BuildSubmarineMagneticModel.java](simulation/comsol/BuildSubmarineMagneticModel.java)** | 基于 COMSOL Java API 自动构建 `mfnc` 约化场 + 球坐标无限元域 + 磁屏蔽薄壳边界模型 |
+| **项目整体规划书** | **[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)** | 六阶段路线图、基准算例物理参数与分工协作规范 |
+| **理论与仿真建模规范** | **[docs/theory_specification.md](docs/theory_specification.md)** / **[docs/simulation_guide.md](docs/simulation_guide.md)** | 坐标系约定、边值方程与导出 CSV 标准字段规范 |
 
 ---
 
-## 2. 仓库目录结构
+## 2. 核心研究成果摘要
+
+1. **退化球壳三维有限元收敛性验证**：在 $R_2=5.0\text{ m}, d=0.05\text{ m}, \mu_r=200$ 算例中，四级三维网格加密后相对 $L_2$ 误差单调收敛至 **$0.99\%$**。
+2. **潜艇长椭球壳交叉验证**（$2a_2=80\text{ m}, 2b_2=9\text{ m}, d=0.04\text{ m}, \mu_r=200$）：
+   - 正北航向（$\psi=0^\circ$）龙骨纵向测线相对 $L_2$ 误差：**$1.92\%$**；
+   - 东北斜航向（$\psi=45^\circ$，全三分量激励）龙骨纵向测线相对 $L_2$ 误差：**$1.67\%$**，$z=9.0\text{ m}$ 水平观测面全场相对 $L_2$ 误差：**$2.60\%$**；
+   - 定量揭示了“共焦变厚椭球壳（极点厚 $4.48\text{ mm}$）”与“工程等厚 $40\text{ mm}$ 磁屏蔽薄壳”在艏艉极值区的物理差异机理。
+3. **多工况与工程拓展结论**：
+   - 基准潜艇远场等效纵向磁极化率（$876.15\text{ m}^3$）为横向（$259.36\text{ m}^3$）的 **$3.38$ 倍**，横向短轴在 $\mu_r > 300$ 后呈现显著退磁饱和，近场（$z < a_2$）严重偏离单磁偶极 $1/r^3$ 衰减律；
+   - 背部指挥台围壳在龙骨下方 $z=+9.0\text{ m}$ 测线引起 **$7.65\%$** 局部平缓扰动，在背部上方 $z=-10.5\text{ m}$ 浅水测线引起 **$127.98\%$** 尖锐磁异常峰；
+   - 耦合三维矩形线圈阵列毕奥-萨伐尔场与三维有限元证实：地磁模拟线圈空间平均均匀度达到 **$90.5\% \sim 91.0\%$** 阈值即可保障潜艇感应磁场测量精度优于 **$90\%$**。
+
+---
+
+## 3. 仓库完整目录结构
 
 ```text
 Eletromaganetic_Field_Experiment/
-├── README.md                          # 项目总览与快速开始指南
+├── README.md                          # 项目总览与成果导航主页
 ├── requirements.txt                   # Python 科学计算依赖包清单
-├── .gitignore                         # Git 版本控制忽略规则
 ├── configs/
 │   └── default_params.yaml            # 统一物理、几何与测线参数真源 (YAML)
 ├── docs/
-│   ├── PROJECT_PLAN.md                # 项目整体规划书与 6 阶段实施路线图
-│   ├── theory_specification.md        # 椭球壳静磁感应数学物理模型与坐标系规范
-│   ├── simulation_guide.md            # COMSOL / Ansys 建模规范与标准导出格式
-│   └── assets/
-│       └── topic_selection.png        # 课程论文选题原图归档
+│   ├── TEACHING_TUTORIAL.md           # 理论推导 + COMSOL + Python 五讲完整教学文档
+│   ├── PROJECT_PLAN.md                # 项目整体规划书与 6 阶段里程碑（已全部完成）
+│   ├── theory_specification.md        # 椭球壳静磁感应数学物理模型规范
+│   ├── simulation_guide.md            # COMSOL / Ansys 建模与 CSV 标准格式规范
+│   └── assets/topic_selection.png     # 课程选题原图归档
 ├── src/
-│   ├── __init__.py
 │   ├── config_loader.py               # 参数配置文件读取与结构化校验
-│   ├── geomagnetic.py                 # 地磁场矢量分解与船体姿态旋转变换
+│   ├── geomagnetic.py                 # 地磁场矢量分解与船体欧拉姿态旋转变换
 │   ├── analytical/
-│   │   ├── __init__.py
-│   │   ├── spherical_shell.py         # 退化球壳解析基准解模块框架
-│   │   └── spheroidal_shell.py        # 共焦长旋转椭球壳解析求解器框架
-│   ├── simulation_io/
-│   │   ├── __init__.py
-│   │   └── comsol_parser.py           # COMSOL / Ansys 导出 CSV/TXT 标准化读取器
-│   ├── evaluation/
-│   │   ├── __init__.py
-│   │   └── metrics.py                 # 解析-仿真对比误差评估指标 (RMSE / L2 / Max)
-│   └── visualization/
-│       ├── __init__.py
-│       └── field_plots.py             # 测线三分量曲线与水平面磁异常云图绘制模块
+│   │   ├── spherical_shell.py         # 同心铁磁球壳三区域严格解析求解器
+│   │   └── spheroidal_shell.py        # 共焦长旋转椭球壳无奇点严格解析求解器
+│   ├── numerical/
+│   │   ├── fem3d_solver.py            # 三维四面体约化磁位 + 薄层磁屏蔽 + 围壳有限元求解器
+│   │   └── coil_simulator.py          # 三维正交矩形地磁模拟线圈阵列求解器 (Biot-Savart)
+│   ├── simulation_io/comsol_parser.py # 有限元标准 CSV 数据集读取器
+│   ├── evaluation/metrics.py          # RMSE、最大绝对误差与相对 L2 误差评估模块
+│   └── visualization/field_plots.py   # 测线三分量与水平面磁异常等值线绘图接口
 ├── simulation/
-│   ├── comsol/                        # COMSOL (.mph) 模型存放目录及建模约定
-│   ├── ansys/                         # Ansys Maxwell 备选模型目录
-│   └── exported_data/                 # 有限元导出的标准 CSV 测线与测面数据
+│   ├── comsol/
+│   │   ├── BuildSubmarineMagneticModel.java  # COMSOL Java API 自动化建模脚本
+│   │   └── README.md
+│   ├── ansys/README.md
+│   └── exported_data/                 # 7 份标准仿真对比 CSV 与 experiment_summary.json
 ├── scripts/
-│   └── run_pipeline.py                # 项目自动化主流程命令行入口
+│   ├── run_pipeline.py                # 命令行主入口 (--mode check / --mode all)
+│   └── run_all_experiments.py         # 6 组完整实验与 8 幅 300-DPI 论文图表生成引擎
 ├── tests/
-│   └── test_framework.py              # 框架连通性与基础变换单元测试
+│   ├── test_framework.py              # 配置、旋转矩阵正交性与椭球坐标变换单元测试
+│   ├── test_analytical.py             # 球壳极限、椭球退化球壳收敛性、无散无旋与界面连续性测试
+│   └── test_numerical.py              # 线圈均匀度标定与三维有限元交叉验证测试
 └── paper/
-    ├── outline.md                     # 课程论文结构大纲与图表规划
-    └── figures/                       # 论文最终矢量图表归档目录
+    ├── PROJECT_REPORT.md              # 课程论文 / 项目研究报告完整终稿
+    ├── outline.md                     # 论文初始大纲
+    └── figures/                       # 全套 8 幅 300-DPI 高清学术论文图表 (fig01 ~ fig08)
 ```
 
 ---
 
-## 3. 快速开始（Quick Start）
-
-### 3.1 环境安装
-
-建议使用 Python 3.10+ 环境：
+## 4. 一键复现指南
 
 ```bash
+# 1. 安装依赖
 pip install -r requirements.txt
-```
 
-### 3.2 运行框架自检与主流程骨架
+# 2. 运行全套 9 项数学物理与三维有限元交叉验证单元测试
+pytest tests/ -v
 
-```bash
-# 1. 运行基础框架单元测试
-pytest tests/
-
-# 2. 查看配置加载与地磁场姿态分解状态（框架阶段）
+# 3. 查看基准参数与共焦几何派生量自检
 python scripts/run_pipeline.py --mode check
+
+# 4. 一键重跑全部 6 组实验、导出 CSV 数据集并生成 8 幅 300-DPI 论文图表（约 90 秒）
+python scripts/run_pipeline.py --mode all
 ```
-
----
-
-## 4. 文档索引
-
-- **[项目整体规划与里程碑](docs/PROJECT_PLAN.md)**：六阶段路线图、基准算例参数与分工规范
-- **[理论建模规范](docs/theory_specification.md)**：船体坐标系、长椭球坐标系变换与拉普拉斯边值条件定义
-- **[数值仿真指南](docs/simulation_guide.md)**：COMSOL / Ansys 物理场接口设置、网格策略与 CSV 字段导出约定
-- **[课程论文大纲](paper/outline.md)**：论文各章节撰写要点与核心图表清单

@@ -53,9 +53,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--mode",
-        choices=["check", "analytical", "compare"],
+        choices=["check", "all"],
         default="check",
-        help="Execution stage: 'check' validates config & confocal geometry.",
+        help="Execution stage: 'check' validates config; 'all' runs full simulations & figures.",
     )
     parser.add_argument(
         "--config",
@@ -67,8 +67,9 @@ def main() -> None:
 
     if args.mode == "check":
         run_environment_check(args.config)
-    else:
-        print(f"Mode '{args.mode}' is reserved for Phase-2 / Phase-4 implementation.")
+    elif args.mode == "all":
+        from scripts.run_all_experiments import main as run_all_main
+        run_all_main()
 
 
 if __name__ == "__main__":
