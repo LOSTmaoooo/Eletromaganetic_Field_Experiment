@@ -1,0 +1,63 @@
+# =========================
+# Python & Environments
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# =========================
+# COMSOL Multiphysics
+# =========================
+*.mph.lock
+*.mph~
+*.mph.recovery
+simulation/comsol/recovery/
+
+# =========================
+# Ansys Maxwell / Electronics Desktop
+# =========================
+*.aedtresults/
+*.aedb/
+*.aedt.lock
+*.semaphore
+
+# =========================
+# Outputs & Temporary Files
+# =========================
+outputs/tmp/
+*.tmp
+*.log
+*.bak
+
+# =========================
+# LaTeX / Word Temp Files
+# =========================
+~$*.docx
+~$*.pptx
+~$*.xlsx
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# =========================
+# OS & IDE
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local raw topic screenshot in root (archived under docs/assets/topic_selection.png)
+选题.png

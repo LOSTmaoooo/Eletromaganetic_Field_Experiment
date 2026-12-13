@@ -1,0 +1,65 @@
+# ==============================================================================
+# 项目 6：基于椭球壳模型与数值仿真方法的潜艇空间磁场分布研究
+# 统一物理、几何与观测参数基准配置文件（解析求解器与 COMSOL/Ansys 仿真唯一真源）
+# ==============================================================================
+
+project:
+  name: "Submarine Spatial Magnetic Field Study (Spheroidal Shell & FEM)"
+  topic_id: 6
+  coordinate_convention: "Ship-Fixed NED (x: Bow/Forward, y: Starboard, z: Downward)"
+
+geometry:
+  # 外旋转长椭球面尺寸 (单位: m)
+  outer_semi_major_a: 40.0       # 半长轴 a2 = 40 m (艇总长 80 m)
+  outer_semi_minor_b: 4.5        # 半短轴 b2 = 4.5 m (最大直径 9 m)
+  equatorial_thickness_d: 0.04   # 赤道处壳体厚度 d = 0.04 m (40 mm)
+
+  # 退化球壳基准算例参数 (用于阶段 2/3 第一步闭环验证)
+  spherical_benchmark:
+    outer_radius_r2: 5.0         # 外半径 R2 = 5.0 m
+    thickness_d: 0.05            # 球壳壁厚 d = 0.05 m
+
+material:
+  shell_relative_permeability: 200.0   # 铁磁耐压壳等效相对磁导率 mu_r
+  medium_relative_permeability: 1.0    # 外部海水/空气及内部舱室空腔相对磁导率
+
+geomagnetic:
+  total_intensity_nT: 50000.0    # 地磁场总磁感应强度 B0 = 50,000 nT (50 uT)
+  inclination_deg: 45.0          # 地磁倾角 I (度, 向下为正)
+  declination_deg: 0.0           # 地磁偏角 D (度, 东偏为正)
+  heading_deg: 0.0               # 潜艇航向角 psi (度, 0=正北, 90=正东)
+  pitch_deg: 0.0                 # 纵倾角 theta (度)
+  roll_deg: 0.0                  # 横摇角 phi (度)
+
+observation:
+  # 纵向主测线：龙骨正下方 (z = 2 * b2 = 9.0 m, 距艇底 4.5 m)
+  longitudinal_line:
+    x_min: -80.0
+    x_max: 80.0
+    num_points: 321
+    y: 0.0
+    z: 9.0
+
+  # 横向主测线：舯部正下方
+  transverse_line:
+    y_min: -40.0
+    y_max: 40.0
+    num_points: 161
+    x: 0.0
+    z: 9.0
+
+  # 水平观测网格面
+  horizontal_plane:
+    x_min: -80.0
+    x_max: 80.0
+    nx: 161
+    y_min: -40.0
+    y_max: 40.0
+    ny: 81
+    z_levels: [9.0, 13.5]
+
+parametric_scans:
+  headings_deg: [0.0, 30.0, 45.0, 60.0, 90.0]
+  inclinations_deg: [0.0, 30.0, 45.0, 60.0, 90.0]
+  relative_permeabilities: [50.0, 100.0, 200.0, 500.0, 1000.0]
+  depth_ratios_z_over_b: [1.5, 2.0, 3.0, 4.0]
