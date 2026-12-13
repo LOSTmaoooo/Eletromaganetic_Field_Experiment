@@ -2,7 +2,9 @@
 
 > **课题名称**：选题 6 —— 基于椭球壳模型与数值仿真方法（COMSOL 或 Ansys）的潜艇空间磁场分布研究  
 > **GitHub 仓库**：https://github.com/LOSTmaoooo/Eletromaganetic_Field_Experiment.git  
-> **交接状态**：核心理论解析代码、COMSOL 6.4 四套 `.mph` 仿真模型、实测导出 CSV 数据、8 幅 300-DPI 论文高清图、教学讲义与项目报告初稿均已完成并验证通过。
+> **Word格式文档+中文工科标准插图版**
+>
+> [Word 论文](../output/word/电磁场课程论文_六章版_工科插图版.docx) · [PDF 预览](../output/word/电磁场课程论文_六章版_工科插图版.pdf) · [10 幅 SVG 插图](../output/engineering_figures/svg/)
 
 ---
 
@@ -43,8 +45,8 @@ python scripts/evaluate_comsol_results.py
 ### 必做收尾项（排版提交）
 - [ ] **1. 截取 COMSOL 三维软件界面立体云图（推荐补充 1~2 张）**  
   打开 `simulation/comsol/02_spheroidal_confocal_shell.mph` 和 `04_submarine_with_sail.mph`，点击“计算”后，在 `结果` 中新建三维表面图（艇壳磁标量位 `Vm`）+ 多切面图（磁异常模量 `sqrt((mfnc.Bx-Bx0)^2+(mfnc.By-By0)^2+(mfnc.Bz-Bz0)^2)/1[nT]`），截图插入论文第 3 章以展示 COMSOL 建模直观效果。
-- [ ] **2. 套用课程论文 Word / LaTeX 提交模板**  
-  将 `paper/PROJECT_REPORT.md` 的文字、公式、三线表及 `paper/figures/fig01~fig08.png` 按任课教师要求的课程论文封面、姓名学号、字体字号规范排版定稿。
+- [x] 已按六章结构排版，生成可编辑 Word 文档和 11 页 PDF。图 2 为模型示意及 Python 网格剖面。
+- [ ] 待小组确认班级、成员、学号及分工后填写。若教师另发模板，再核对版式。
 - [ ] **3. 核对小组分工署名与参考文献格式**  
   检查文末参考文献编号与国标 `GB/T 7714` 引用格式是否符合课程评分细则。
 
@@ -53,7 +55,7 @@ python scripts/evaluate_comsol_results.py
 - [ ] **答辩准备**：阅读 `docs/TEACHING_TUTORIAL.md`，重点熟悉以下 3 个核心答辩亮点：
   1. 为什么要开启 **约化场（Reduced Field）**？（消除 $50\,000\text{ nT}$ 背景地磁场带来的远场大数吃小数截断误差）；
   2. 为什么 **共焦椭球壳** 与 **等厚 $40\text{ mm}$ 壳体** 在艏艉两端有约 $14\%$ 的峰值差异？（共焦几何在极点厚度缩减至 $4.48\text{ mm}$，而等厚壳在艏艉保留 $40\text{ mm}$ 铁磁钢板）；
-  3. 文献拓展结论：地磁模拟线圈均匀度达到 **$\sim 91\%$** 即可实现 **$>90\%$** 的潜艇感应磁场测量精度。
+   3. 文献对照时区分整体均匀度与平均均匀度，并说明为什么现有采样不能验证文献阈值。
 
 ---
 

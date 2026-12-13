@@ -1,5 +1,9 @@
 # 项目整体规划书：基于椭球壳模型与数值仿真方法的潜艇空间磁场分布研究
 
+> **当前版本**　[Word 论文](../output/word/电磁场课程论文_六章版_工科插图版.docx) · [PDF 预览](../output/word/电磁场课程论文_六章版_工科插图版.pdf) · [10 幅 SVG 插图](../output/engineering_figures/svg/)
+>
+> 以下阶段表保留原始规划记录。阶段五提及的 91% 是文献参考值，现有数据仅支持趋势比较。
+
 > **对应选题**：题目 6 —— 基于椭球壳模型与数值仿真方法（COMSOL 或 Ansys）的潜艇空间磁场分布研究  
 > **核心参考文献**：《地磁模拟法测量舰船感应磁场的数值模拟》及相关铁磁椭球壳静磁感应文献  
 > **代码与协作仓库**：https://github.com/LOSTmaoooo/Eletromaganetic_Field_Experiment.git

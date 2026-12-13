@@ -1,9 +1,14 @@
 # 基于椭球壳模型与数值仿真方法的潜艇空间磁场分布研究
 
-> **电磁场课程论文完整工程仓库（选题 6 —— 全部阶段已完成）**  
+> **Word格式文档+中文工科标准插图版**
+>
+> [Word 论文](output/word/电磁场课程论文_六章版_工科插图版.docx) · [PDF 预览](output/word/电磁场课程论文_六章版_工科插图版.pdf) · [10 幅 SVG 插图](output/engineering_figures/svg/)
+>
+> 六章，共 11 页，含 10 幅图、6 张表和 12 个编号公式。班级、姓名及学号留空。
+
 > 基于共焦长旋转椭球壳严格解析解、三维约化标量磁位有限元（3D-FEM / COMSOL `mfnc` 同步架构）与三维地磁模拟线圈非均匀场耦合的潜艇地磁感应空间磁场分布研究。
 
-![潜艇长椭球壳解析解与三维有限元交叉验证](paper/figures/fig03_spheroidal_longitudinal_transverse_validation.png)
+![图 4 共焦椭球壳解析解与有限元结果对比](output/engineering_figures/svg/Fig04.svg)
 
 ---
 
@@ -12,7 +17,7 @@
 | 交付物类别 | 文件链接 | 内容简介 |
 | :--- | :--- | :--- |
 | **项目交接与接手清单（交接必看）** | **[docs/HANDOVER_CHECKLIST.md](docs/HANDOVER_CHECKLIST.md)** | 已完成资产盘点、5 分钟验证流程、剩余排版/截图待办清单与 Git 注意事项 |
-| **项目研究报告（课程论文终稿）** | **[paper/PROJECT_REPORT.md](paper/PROJECT_REPORT.md)** | 含中英文摘要、严格解析推导、COMSOL 6.4 交叉验证定量误差表、全套 8 幅实验图与参考文献 |
+| **项目研究报告（技术长稿）** | **[paper/PROJECT_REPORT.md](paper/PROJECT_REPORT.md)** | 含中英文摘要、严格解析推导、COMSOL 6.4 交叉验证定量误差表、全套 8 幅实验图与参考文献 |
 | **全流程教学讲义（理论 + COMSOL + Python）** | **[docs/TEACHING_TUTORIAL.md](docs/TEACHING_TUTORIAL.md)** | 五讲完整教程：物理与坐标系、长椭球拉普拉斯手把手推导、薄壳有限元变分原理、COMSOL GUI 七步实操与 Python 演练 |
 | **COMSOL 6.4 模型与自动脚本** | **[simulation/comsol/](simulation/comsol/)** | 含 4 套实测验证 `.mph` 模型文件及 `RunAllComsolModels.java` 批处理源码 |
 | **项目整体规划书** | **[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)** | 六阶段路线图、基准算例物理参数与分工协作规范 |
@@ -30,7 +35,7 @@
 3. **多工况与工程拓展结论**：
    - 基准潜艇远场等效纵向磁极化率（$876.15\text{ m}^3$）为横向（$259.36\text{ m}^3$）的 **`3.38` 倍**，横向短轴在 $\mu_r > 300$ 后呈现显著退磁饱和，近场（$z < a_2$）严重偏离单磁偶极 $1/r^3$ 衰减律；
    - **COMSOL 6.4 带指挥台围壳模型**（141.6 万自由度）证实：背部围壳在龙骨下方 $z=+9.0\text{ m}$ 测线仅引起 **`4.48%`** 局部平缓扰动，而在背部上方 $z=-10.5\text{ m}$ 浅水测线引起 **`82.69%`**（峰值增量 $10\,268.6\text{ nT}$）尖锐磁异常峰；
-   - 耦合三维矩形线圈阵列毕奥-萨伐尔场与三维有限元证实：地磁模拟线圈空间平均均匀度达到 **$90.5\% \sim 91.0\%$** 阈值即可保障潜艇感应磁场测量精度优于 **$90\%$**。
+   - 八组线圈算例支持趋势比较。文献中的 91% 仅作参考，项目未验证同一阈值。
 
 ---
 

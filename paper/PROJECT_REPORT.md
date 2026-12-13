@@ -12,7 +12,7 @@
 
 在理论建模方面，通过北东地（NED）地理系到船体固连系的欧拉姿态变换将任意地磁场投影至潜艇三轴，在长椭球坐标系 $(\xi, \eta, \varphi)$ 下分离纵向轴对称磁化（$m=0$）与横向正交磁化（$m=1$）拉普拉斯边值问题，导出无极点奇异性的混合坐标场梯度闭式解及远场等效磁偶极极化率张量。在数值仿真方面，构建了与 COMSOL Multiphysics `mfnc` 接口数学内核严格一致的三维四面体约化磁位有限元及高磁导率薄层（磁屏蔽边界条件）降维求解器，并配套开发了 COMSOL Java API 一键建模脚本。
 
-交叉验证结果表明：在退化均匀球壳算例中，COMSOL Multiphysics 6.4 三维二阶实体有限元相对 $L_2$ 误差低至 **$0.54\%$**（自研一阶有限元加密网格收敛至 $0.99\%$）；在典型潜艇尺度长椭球壳基准算例（艇长 $80\text{ m}$、最大直径 $9\text{ m}$、赤道壁厚 $0.04\text{ m}$、$\mu_r = 200$）中，COMSOL 6.4（$122.6$ 万自由度）与严格解析解在正北航向纵向测线、$45^\circ$ 斜航向纵向测线、横向测线及 $z=9.0\text{ m}$ 水平观测面上的相对 $L_2$ 误差分别为 **$1.09\%$**、**$1.16\%$**、**$1.34\%$** 与 **$1.04\%$**，并定量揭示了等厚薄壳与共焦变厚壳在艏艉极点区的局部磁场差异（$14.12\%$）。多因素与工程扩展研究表明：（1）潜艇纵向有效磁极化率（$876.15\text{ m}^3$）约为横向（$259.36\text{ m}^3$）的 $3.38$ 倍，横向磁化随 $\mu_r$ 增大迅速出现退磁饱和，而近场（$z < a_2$）空间磁场显著偏离单磁偶极子 $1/r^3$ 衰减律；（2）COMSOL 6.4 三维围壳扩展模型证实，指挥台围壳在龙骨下方常规测线仅引入 **$4.48\%$** 的平缓局部扰动，但在背部上方浅水测线引起高达 **$82.69\%$** 的尖锐畸变峰；（3）基于毕奥-萨伐尔定律耦合三维有限元的地磁模拟线圈分析证实，当模拟地磁场空间平均均匀度达到 **$90.5\% \sim 91.0\%$** 拐点阈值时，潜艇感应磁场测量精度即可突破 **$90\%$**，继续盲目扩大线圈尺寸的工程效费比显著递减。
+交叉验证结果表明：在退化均匀球壳算例中，COMSOL Multiphysics 6.4 三维二阶实体有限元相对 $L_2$ 误差低至 **$0.54\%$**（自研一阶有限元加密网格收敛至 $0.99\%$）；在典型潜艇尺度长椭球壳基准算例（艇长 $80\text{ m}$、最大直径 $9\text{ m}$、赤道壁厚 $0.04\text{ m}$、$\mu_r = 200$）中，COMSOL 6.4（$122.6$ 万自由度）与严格解析解在正北航向纵向测线、$45^\circ$ 斜航向纵向测线、横向测线及 $z=9.0\text{ m}$ 水平观测面上的相对 $L_2$ 误差分别为 **$1.09\%$**、**$1.16\%$**、**$1.34\%$** 与 **$1.04\%$**，并定量揭示了等厚薄壳与共焦变厚壳在艏艉极点区的局部磁场差异（$14.12\%$）。多因素与工程扩展研究表明：（1）潜艇纵向有效磁极化率（$876.15\text{ m}^3$）约为横向（$259.36\text{ m}^3$）的 $3.38$ 倍，横向磁化随 $\mu_r$ 增大迅速出现退磁饱和，而近场（$z < a_2$）空间磁场显著偏离单磁偶极子 $1/r^3$ 衰减律；（2）COMSOL 6.4 三维围壳扩展模型证实，指挥台围壳在龙骨下方常规测线仅引入 **$4.48\%$** 的平缓局部扰动，但在背部上方浅水测线引起高达 **$82.69\%$** 的尖锐畸变峰；（3）八组线圈算例中，平均均匀度与计算精度同向变化。由于模型和统计口径的差异，尚不能据此验证文献中的具体阈值。
 
 **关键词**：潜艇感应磁场；共焦长旋转椭球壳；拉普拉斯方程；约化标量磁位；三维有限元法；地磁模拟均匀度
 
@@ -20,7 +20,7 @@
 
 ## Abstract
 
-Ferromagnetic submarine pressure hulls magnetized by the geomagnetic field generate pronounced spatial induced magnetic anomalies. To address the mesh-aspect-ratio bottleneck of high-aspect-ratio thin shells and establish a rigorous analytical benchmark, this report develops both an exact 3D magnetostatic analytical model based on a **confocal prolate spheroidal shell** and a **3D reduced magnetic scalar potential Finite Element Method (FEM)** solver (mathematically identical to the COMSOL Multiphysics `mfnc` reduced-field formulation, accompanied by an automated COMSOL Java API generator). Cross-validation demonstrates relative $L_2$ errors of **$0.99\%$** on the degenerate spherical shell benchmark and **$1.67\% \sim 2.60\%$** across longitudinal survey lines and horizontal observation planes for an $80\text{ m} \times 9\text{ m}$ submarine hull ($\mu_r = 200$). Parametric and engineering extension studies further quantify attitude/inclination signatures, longitudinal-transverse demagnetization anisotropy ($\alpha_L / \alpha_T = 3.38$), dorsal sail superstructure perturbations ($7.65\%$ below keel vs. $127.98\%$ above sail), and the $\sim 91\%$ coil-field uniformity threshold required to achieve $>90\%$ induced-field measurement accuracy in laboratory geomagnetic simulation facilities.
+This study compares an analytical solution for a confocal prolate spheroidal shell with two finite element implementations. For the spherical benchmark, the relative error was 0.99% on the finest first-order Python mesh and 0.54% for the second-order COMSOL model. For the confocal shell, the relative errors of the COMSOL results ranged from 1.04% to 1.34% across the four comparisons. Differences between the uniform and confocal shells reflect a change in geometry as well as numerical error. In eight coil simulations, calculated accuracy increased with mean field uniformity. The sampling points and averaging conventions do not establish the threshold reported in the literature.
 
 **Keywords**: Submarine induced magnetic field; Confocal prolate spheroidal shell; Laplace equation; Reduced magnetic scalar potential; 3D Finite Element Method; Geomagnetic simulation uniformity
 
@@ -215,7 +215,7 @@ $$\int_{\Omega} \mu_r(\mathbf{r}) \nabla\phi \cdot \nabla w\,\mathrm{d}V + \int_
 
 > **图 8** 地磁模拟法数值仿真：（a）不同尺寸线圈轴向背景场分布；（b）不同均匀度下的龙骨垂向感应磁异常对比；（c）模拟场空间平均均匀度与潜艇感应磁场测量精度关系曲线。
 
-由表 3 与图 8(c) 可得出与文献高度一致的核心工程准则：当线圈尺寸过小（$\kappa < 0.65$，艇端伸入线圈边缘畸变区）时，艏艉背景场跌落导致感应磁场两端极值严重失真；**当模拟地磁场空间平均均匀度达到约 $90.5\% \sim 91.0\%$ 阈值时，潜艇感应磁场整体测量精度即可跨越 $90\%$ 工程合格线**；当均匀度超过 $95\%$（$\kappa \ge 0.88$）后，测量精度已优于 $95.3\%$，继续将线圈跨度翻倍至 $205\text{ m}$（基建空间体积增加逾 $12$ 倍）仅能换取约 $4\%$ 的边际精度增益。因此，在消磁站地磁模拟线圈工程设计中，将目标场均匀度控制在 **$91\% \sim 95\%$** 区间具有最优的工程效费比。
+表 3 中相邻两组的平均均匀度分别为 88.86% 和 93.78%，对应的计算精度分别为 89.44% 和 92.57%。图 8（c）中标为“拐点”的竖线来自绘图脚本预设的文献参考值，未经过拟合。本文没有在 91% 处采样，也未证明平均均匀度与文献的整体均匀度等价。因此只能比较变化趋势。
 
 ---
 
@@ -223,8 +223,8 @@ $$\int_{\Omega} \mu_r(\mathbf{r}) \nabla\phi \cdot \nabla w\,\mathrm{d}V + \int_
 
 ### 6.1 主要结论
 1. **建立了无极点奇异性的共焦长椭球壳三维静磁严格解析基准**：在长椭球坐标系下完成纵向（$m=0$）与横向（$m=1$）磁化分离变量求解，导出的混合坐标梯度公式在包含对称轴在内的全空间光滑精确，揭示了基准潜艇纵横等效磁极化率 $3.38 : 1$ 的显著形状各向异性。
-2. **实现了高精度三维约化磁位有限元与薄层降维数值仿真**：退化球壳算例相对 $L_2$ 误差收敛至 $0.99\%$；潜艇长椭球壳基准算例在测线与水平观测面上的解析-有限元相对误差均控制在 $1.67\% \sim 3.00\%$ 以内，并定量阐明了共焦薄壳与等厚薄壳在艏艉极点区的物理差异机理。
-3. **揭示了多姿态、局部围壳与地磁模拟均匀度的工程规律**：阐明了航向角与地磁倾角对磁异常对称性的调控规律、横向退磁饱和特性及近场（$z < a_2$）对单偶极 $1/r^3$ 模型的偏离；量化了指挥台围壳在背部近场（$127.98\%$）与龙骨下方（$7.65\%$）的非对称扰动差异，并证实了地磁模拟法测量中 **$\sim 91\%$ 模拟场均匀度对应 $>90\%$ 测量精度** 的工程优化拐点。
+2. **数值验证**。球壳算例中，Python 一阶有限元加密网格的相对误差为 0.99%，COMSOL 二阶实体单元为 0.54%。共焦壳四组比较中，Python 结果为 1.67%～3.00%，COMSOL 结果为 1.04%～1.34%。各组网格与采样设置不同，不能仅凭这些数值判定求解器优劣。
+3. **模型差异与文献对照**。按 COMSOL 导出结果，增设围壳前后下方、上方测线的相对差异分别为 4.48% 和 82.69%。这些数值是两种结构之间的差异，不代表求解误差。线圈算例与文献的变化趋势一致，尚未完成同条件定量复现。
 
 ### 6.2 后续展望
 后续研究可在本文三维有限元框架基础上进一步引入：（1）铁磁钢材非线性 $B$-$H$ 磁滞回线与历史剩磁耦合效应；（2）艇内耐压横舱壁、环形肋骨及多绕组消磁线圈的闭环电流优化反演。
