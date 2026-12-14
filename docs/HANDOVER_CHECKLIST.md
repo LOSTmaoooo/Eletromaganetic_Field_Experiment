@@ -46,9 +46,11 @@ python scripts/evaluate_comsol_results.py
 - [ ] **1. 截取 COMSOL 三维软件界面立体云图（推荐补充 1~2 张）**  
   打开 `simulation/comsol/02_spheroidal_confocal_shell.mph` 和 `04_submarine_with_sail.mph`，点击“计算”后，在 `结果` 中新建三维表面图（艇壳磁标量位 `Vm`）+ 多切面图（磁异常模量 `sqrt((mfnc.Bx-Bx0)^2+(mfnc.By-By0)^2+(mfnc.Bz-Bz0)^2)/1[nT]`），截图插入论文第 3 章以展示 COMSOL 建模直观效果。
 - [x] 已按六章结构排版，生成可编辑 Word 文档和 11 页 PDF。图 2 为模型示意及 Python 网格剖面。
-- [ ] 待小组确认班级、成员、学号及分工后填写。若教师另发模板，再核对版式。
-- [ ] **3. 核对小组分工署名与参考文献格式**  
-  检查文末参考文献编号与国标 `GB/T 7714` 引用格式是否符合课程评分细则。
+- [x] 已按 `docs/COMSOL64_REVIEW_PLAN.md` 完成文献口径、数据来源、公式、图注和表注修订，并重新导出 PDF。
+- [x] 学院、班级和 5 名组员已填写：电子信息与通信学院，电信创新2402班，朱浩升、向宇涵、陈侃侃、鱼智浩、郝子轩。
+- [ ] 学号和组员分工仍待确认后填写；若教师另发模板，再核对版式。
+- [x] **3. 核对参考文献格式**
+  已检查正文引用顺序和文末 7 条参考文献的编号、作者、题名、来源及 DOI/URL；小组分工署名仍需成员信息。
 
 ### 可选深化项（按需扩展）
 - [ ] **参数定制调整**：若想改用其他潜艇尺寸或海域磁倾角，同步修改 `configs/default_params.yaml` 与 COMSOL `.mph` 中的 `全局定义 -> 参数 1`，导出 CSV 后运行 `python scripts/evaluate_comsol_results.py` 即可自动出新图。
