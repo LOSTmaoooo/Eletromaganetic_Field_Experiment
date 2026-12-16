@@ -19,6 +19,7 @@ env/
 *.mph~
 *.mph.recovery
 *.class
+*.class.status
 simulation/comsol/recovery/
 
 # =========================

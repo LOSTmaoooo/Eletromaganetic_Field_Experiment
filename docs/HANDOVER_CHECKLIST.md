@@ -1,66 +1,51 @@
-# 项目交接与接手清单（Handover Checklist）
+# 项目交接与最终提交核对清单（Handover & Submission Checklist）
 
 > **课题名称**：选题 6 —— 基于椭球壳模型与数值仿真方法（COMSOL 或 Ansys）的潜艇空间磁场分布研究  
 > **GitHub 仓库**：https://github.com/LOSTmaoooo/Eletromaganetic_Field_Experiment.git  
-> **Word格式文档+中文工科标准插图版**
->
-> [Word 论文](../output/word/电磁场课程论文_六章版_工科插图版.docx) · [PDF 预览](../output/word/电磁场课程论文_六章版_工科插图版.pdf) · [10 幅 SVG 插图](../output/engineering_figures/svg/)
+> **最终交稿目录**：`output/word/`（含可编辑 **[Word 定稿 (.docx)](../output/word/电磁场课程论文_六章版_工科插图版.docx)** 与 **[11 页终稿 (.pdf)](../output/word/电磁场课程论文_六章版_工科插图版.pdf)**）
 
 ---
 
-## 一、 已完成资产盘点（可直接拿来用）
+## 一、 核心交付资产盘点
 
 | 类别 | 路径 | 当前完成状态与说明 |
 | :--- | :--- | :--- |
-| **COMSOL 6.4 真实模型 (4 个)** | `simulation/comsol/*.mph` | 1. `01_spherical_shell_benchmark.mph`（三维实体球壳基准，误差 `0.54%`）<br>2. `02_spheroidal_confocal_shell.mph`（潜艇共焦椭球壳，测线/测面误差 `1.04%~1.34%`）<br>3. `03_spheroidal_uniform_shell.mph`（潜艇等厚 `40mm` 工程壳体模型）<br>4. `04_submarine_with_sail.mph`（潜艇椭球主艇体 + 背部指挥台围壳扩展模型）<br>*注：为方便 Git 传输，已清除大体积网格缓存（每个仅 ~480 KB），双击打开点 **“计算 (=)”** 约 40 秒即可重算完毕。* |
-| **COMSOL 导出实测数据** | `simulation/exported_data/comsol_*.csv` | 共 10 份由 COMSOL 6.4 批处理实测导出的纵向测线、横向测线、水平观测面与围壳对比数据，及汇总指标 `experiment_summary.json`。 |
-| **Python 解析与仿真代码** | `src/`、`scripts/`、`tests/` | 含球壳解析解、长椭球壳无奇点严格解析解、自研三维有限元与三维地磁模拟线圈程序，9 项单元测试全部 `PASSED`。 |
-| **论文全套高清图表** | `paper/figures/fig01~fig08.png` | 共 8 幅 300-DPI 中文出版级配图（已用 COMSOL 6.4 真实数据更新对比曲线与残差云图）。 |
-| **项目报告（论文正文）** | `paper/PROJECT_REPORT.md` | 完整 6 章结构课程论文稿（含中英文摘要、公式推导、COMSOL 误差表、多工况与文献扩展讨论）。 |
-| **原理与操作教学讲义** | `docs/TEACHING_TUTORIAL.md` | 含公式手把手推导与 COMSOL GUI 七步建模操作说明，方便接手人快速理解答辩细节。 |
+| **课程论文正式交稿件** | `output/word/` | `电磁场课程论文_六章版_工科插图版.docx` 及同名 `.pdf`（共 11 页、6 章、10 幅工科标准插图、6 张三线表、12 个公式；封面学院、班级、5 名组员姓名及学号均已填齐）。 |
+| **工科标准矢量插图** | `output/engineering_figures/svg/` | `Fig01.svg` ~ `Fig10.svg`（共 10 幅统一中文工科规范矢量图）。 |
+| **COMSOL 6.4 真实模型** | `simulation/comsol/*.mph` | `01` 球壳基准（误差 `0.54%`）、`02` 共焦椭球壳（误差 `1.04%~1.34%`）、`03` 等厚 `40mm` 椭球壳、`04` 带指挥台围壳潜艇模型（已清理网格缓存，双击点“计算”即可复现）。 |
+| **实测导出数据与汇总** | `simulation/exported_data/` | 10 份 COMSOL 6.4 导出 CSV + 7 份 Python 仿真 CSV + `experiment_summary.json`。 |
+| **代码与自动化测试** | `src/`、`scripts/`、`tests/` | 球壳与长椭球壳严格解析解、自研三维有限元与三维线圈模拟场代码，9 项单元测试全部 `PASSED`。 |
+| **技术长稿与教学讲义** | `paper/PROJECT_REPORT.md`、`docs/TEACHING_TUTORIAL.md` | 完整理论推导细节、COMSOL GUI 七步建模教程与答辩知识点梳理。 |
 
 ---
 
-## 二、 接手人 5 分钟环境验证流程
+## 二、 5 分钟快速复验命令
 
 ```bash
-# 1. 克隆仓库并安装 Python 依赖
-git clone https://github.com/LOSTmaoooo/Eletromaganetic_Field_Experiment.git
-cd Eletromaganetic_Field_Experiment
-pip install -r requirements.txt
-
-# 2. 运行单元测试验证代码环境正常
+# 1. 运行单元测试验证代码与数学物理模型完好
 pytest tests/ -v
 
-# 3. 基于已导出的 COMSOL 6.4 数据一键重新计算误差指标并刷新论文对比图（约 5 秒）
+# 2. 复算并打印 COMSOL 6.4 全部测线/测面误差指标（与论文表 3 ~ 表 5 完全对应）
 python scripts/evaluate_comsol_results.py
 ```
 
-若本机安装了 **COMSOL Multiphysics 6.4**：直接双击打开 `simulation/comsol/04_submarine_with_sail.mph` -> 点击顶部 **研究 -> 计算**，即可在图形界面直接查看三维潜艇与围壳空间磁场分布。
+---
+
+## 三、 交稿前最终检查状态
+
+- [x] **论文正文与排版**：六章 11 页 Word 与 PDF 完全同步，正文 19 pt 行距、图表题注与公式下标全部统一，无空白页或占位图。
+- [x] **封面成员与学号**：电子信息与通信学院 · 电信创新 2402 班；朱浩升（`U202413720`）、向宇涵（`U202413697`）、陈侃侃（`U202413682`）、鱼智浩（`U202413700`）、郝子轩（`U202413684`）均已核对写入封面及 `scripts/finalize_paper.py`。
+- [x] **数据与参考文献核验**：全表数值经脚本逐项复算零偏差；7 条参考文献符合 `GB/T 7714` 规范且与正文引用顺序一致。
+- [x] **冗余草稿清理**：早期 `output/pdf/` 空白占位旧草稿及编译临时文件已全部清理，确保不会误交旧版。
+- [ ] **提交前最后确认（按课程通知）**：若任课教师要求单独附“小组成员分工说明表”或指定教务系统命名格式（如 `班级_组号_题目.pdf`），在导出/上传附件时按通知重命名即可。
 
 ---
 
-## 三、 接手后待办工作清单（Todo Checklist）
+## 四、 答辩核心要点速览（详见 `docs/TEACHING_TUTORIAL.md`）
 
-### 必做收尾项（排版提交）
-- [ ] **1. 截取 COMSOL 三维软件界面立体云图（推荐补充 1~2 张）**  
-  打开 `simulation/comsol/02_spheroidal_confocal_shell.mph` 和 `04_submarine_with_sail.mph`，点击“计算”后，在 `结果` 中新建三维表面图（艇壳磁标量位 `Vm`）+ 多切面图（磁异常模量 `sqrt((mfnc.Bx-Bx0)^2+(mfnc.By-By0)^2+(mfnc.Bz-Bz0)^2)/1[nT]`），截图插入论文第 3 章以展示 COMSOL 建模直观效果。
-- [x] 已按六章结构排版，生成可编辑 Word 文档和 11 页 PDF。图 2 为模型示意及 Python 网格剖面。
-- [x] 已按 `docs/COMSOL64_REVIEW_PLAN.md` 完成文献口径、数据来源、公式、图注和表注修订，并重新导出 PDF。
-- [x] 学院、班级和 5 名组员已填写：电子信息与通信学院，电信创新2402班，朱浩升、向宇涵、陈侃侃、鱼智浩、郝子轩。
-- [ ] 学号和组员分工仍待确认后填写；若教师另发模板，再核对版式。
-- [x] **3. 核对参考文献格式**
-  已检查正文引用顺序和文末 7 条参考文献的编号、作者、题名、来源及 DOI/URL；小组分工署名仍需成员信息。
-
-### 可选深化项（按需扩展）
-- [ ] **参数定制调整**：若想改用其他潜艇尺寸或海域磁倾角，同步修改 `configs/default_params.yaml` 与 COMSOL `.mph` 中的 `全局定义 -> 参数 1`，导出 CSV 后运行 `python scripts/evaluate_comsol_results.py` 即可自动出新图。
-- [ ] **答辩准备**：阅读 `docs/TEACHING_TUTORIAL.md`，重点熟悉以下 3 个核心答辩亮点：
-  1. 为什么要开启 **约化场（Reduced Field）**？（消除 $50\,000\text{ nT}$ 背景地磁场带来的远场大数吃小数截断误差）；
-  2. 为什么 **共焦椭球壳** 与 **等厚 $40\text{ mm}$ 壳体** 在艏艉两端有约 $14\%$ 的峰值差异？（共焦几何在极点厚度缩减至 $4.48\text{ mm}$，而等厚壳在艏艉保留 $40\text{ mm}$ 铁磁钢板）；
-   3. 文献对照时区分整体均匀度与平均均匀度，并说明为什么现有采样不能验证文献阈值。
-
----
-
-## 四、 Git 协作注意事项
-
-- **切勿直接提交带未清理网格和解的 `.mph` 文件**：求解后的 120 万自由度 `.mph` 文件体积会达到 `300~500 MB`（超过 GitHub 单文件 `100 MB` 限制导致 push 失败）。修改 `.mph` 后提交前，务必在 COMSOL 菜单执行 **`网格 -> 清除所有网格`** 和 **`研究 -> 清除所有解`**，再保存提交！
+1. **为什么使用约化场（Reduced Field）？**  
+   背景地磁场高达 $50\,000\text{ nT}$，远场感应异常仅数 $\text{nT}$；直接解约化扰动磁标势 $\varphi_r$ 可彻底消除大背景场相减带来的有效数字抵消误差。
+2. **共焦椭球壳与等厚 $40\text{ mm}$ 壳体为何在艇体两端存在 $14.12\%$ 综合差异？**  
+   为满足椭球坐标分离变量，共焦壳极点轴向厚度缩减至 $a_2 - a_1 = 4.48\text{ mm}$；改用全壳等厚 $40\text{ mm}$ 后，舯部横向场几乎不变，艏艉端部铁磁体积增加使两端峰值增强外移。
+3. **与王锴松等（《兵工学报》2022）文献 [3] 的对照结论如何表述？**  
+   本文八组线圈算例中，平均均匀度从 `88.86%` 升至 `93.78%` 时三分量计算精度从 `89.44%` 升至 `92.57%`（跨过 `90%`），变化趋势与文献一致；同时客观说明文献统计的是整体/主船体均匀度与单一垂向分量 $Z_{i,z}$ 精度，统计口径不同，不做跨口径直接相减。

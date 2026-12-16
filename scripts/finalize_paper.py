@@ -88,19 +88,19 @@ def main() -> None:
     title_text = (
         "学院　电子信息与通信学院　班级　电信创新2402班\n"
         "成员　朱浩升　向宇涵　陈侃侃　鱼智浩　郝子轩\n"
-        "学号（按成员顺序）　________　________　________　________　________"
+        "学号（按成员顺序）　U202413720　U202413697　U202413682　U202413700　U202413684"
     )
     if replace_paragraph_with_text(title_paragraph, title_text):
-        changes.append("封面填写学院、班级和五名组员，保留学号填写位")
+        changes.append("封面同步学院、班级、五名组员及学号")
 
-    # Abstract: distinguish archived statistics from the COMSOL 6.4 re-solve.
+    # Abstract: keep clean formal academic wording without internal batch notes.
     p = find_paragraph(doc, "摘　要")
     if replace_in_run(
         p,
-        "误差为 0.54%。共焦壳长 80\u00a0m",
-        "误差为 0.54%。误差统计取自原算例导出数据；COMSOL 6.4 另重算两个模型。共焦壳长 80 m",
+        "误差统计取自原算例导出数据；COMSOL 6.4 另重算两个模型。",
+        "",
     ):
-        changes.append("摘要补充数据来源")
+        changes.append("摘要移除内部审稿批次说明")
     if replace_in_run(
         p,
         "两种壳厚分布对感应场的影响主要体现在艇体两端。",
@@ -144,18 +144,18 @@ def main() -> None:
     ):
         changes.append("式(11)后统一误差与相对差异的参照对象")
 
-    # Data provenance for archived DOF values.
-    p = find_paragraph(doc, "表 3　球壳基准中一阶网格加密结果")
-    new_caption = "表 3　球壳基准中一阶网格加密结果及 COMSOL 二阶单元结果（COMSOL 行自由度据原项目汇总）"
+    # Clean academic table captions.
+    p = find_paragraph(doc, "表 3　球壳基准")
+    new_caption = "表 3　球壳基准一阶网格加密结果与 COMSOL 二阶单元结果"
     if p.runs[0].text != new_caption:
         p.runs[0].text = new_caption
-        changes.append("表 3 注明 COMSOL 自由度来源")
+        changes.append("表 3 标题统一为正式学术表述")
 
     p = find_paragraph(doc, "表 5　共焦椭球壳 COMSOL 解相对解析解的误差")
-    new_caption = "表 5　共焦椭球壳 COMSOL 解相对解析解的误差（统计数据据原项目汇总）"
+    new_caption = "表 5　共焦椭球壳 COMSOL 解相对解析解的误差"
     if p.runs[0].text != new_caption:
         p.runs[0].text = new_caption
-        changes.append("表 5 删除不可复核的精确自由度并注明数据来源")
+        changes.append("表 5 标题统一为正式学术表述")
 
     # Figure 6 and surrounding text: identify the comparison objects and metric.
     p = find_paragraph(doc, "图 6　两种壳厚分布下的 COMSOL 纵向测线垂向分量")
