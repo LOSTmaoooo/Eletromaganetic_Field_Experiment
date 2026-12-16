@@ -157,29 +157,29 @@ def main() -> None:
         p.runs[0].text = new_caption
         changes.append("表 5 标题统一为正式学术表述")
 
-    # Figure 6 and surrounding text: identify the comparison objects and metric.
-    p = find_paragraph(doc, "图 6　两种壳厚分布下的 COMSOL 纵向测线垂向分量")
-    new_caption = "图 6　两种壳厚分布下的 COMSOL 纵向测线垂向分量（ψ = 45°；比较对象为等厚壳数值解与共焦壳解析解）"
+    # Figure 7 and surrounding text: identify the comparison objects and metric.
+    p = find_paragraph(doc, "图 7　两种壳厚分布下的 COMSOL 纵向测线垂向分量")
+    new_caption = "图 7　两种壳厚分布下的 COMSOL 纵向测线垂向分量（ψ = 45°；等厚壳数值解与共焦壳解析解）"
     if p.runs[0].text != new_caption:
         p.runs[0].text = new_caption
-        changes.append("图 6 图注补充比较对象")
+        changes.append("图 7 图注补充比较对象")
 
     p = find_paragraph_containing(doc, "RMSE 为 259.13")
     new_text = (
         "以共焦壳解析解为参照，等厚壳数值解的三分量综合相对差异为 14.12%，RMSE 为 259.13\u00a0nT。"
-        "该百分数由式 (11) 对三分量合成计算，不是图 6 两条曲线的直接视觉差。"
+        "该百分数由式 (11) 对三分量合成计算，不是图 7 两条曲线的直接视觉差。"
         "表 5 比较的是同一共焦壳的解析解与 COMSOL 解，不包含壁厚变化。"
     )
     if p.runs[0].text != new_text:
         p.runs[0].text = new_text
-        changes.append("第 4.4 节区分 14.12% 的统计定义与图 6 曲线")
+        changes.append("第 4.4 节区分 14.12% 的统计定义与图 7 曲线")
 
     # Chapter 5 opening should cover both sections 4.1-4.3 and 4.4.
     p = find_paragraph_containing(doc, "考察不同条件下曲线的变化")
     new_text = (
         "第 4 章先比较相同模型下的解析解与数值解，再考察壁厚分布变化的影响。"
         "本章保留共焦壳解析模型，分别改变外场方向、材料参数和几何比例，考察不同条件下曲线的变化。"
-        "图\u00a07、图\u00a08 为解析计算结果。"
+        "图\u00a08、图\u00a09 为解析计算结果。"
     )
     if p.runs[0].text != new_text:
         p.runs[0].text = new_text

@@ -104,6 +104,10 @@ $$\alpha_L = \frac{D_0}{H_{0x}}\frac{f^2}{3}, \qquad \alpha_T = -\frac{2 D_{1y}}
 1. **COMSOL Multiphysics 6.4 真实有限元模型**（`simulation/comsol/01~04.mph`）：基于 AC/DC 模块 `磁场，无电流 (mfnc)` 约化场（`ReducedField`）接口、球坐标无限元域（`InfiniteElement`）、实体铁磁域 `MagneticFluxConservation` 及高磁导率薄壳 `MagneticShielding` 边界条件构建，采用二阶拉格朗日四面体单元（单模型达 $122.6 \sim 191.8$ 万自由度）完成实测求解与网格化数据导出。
 2. **自研三维四面体约化磁位有限元求解器**（`src/numerical/fem3d_solver.py`）：在 Python / SciPy 下实现一阶四面体网格加密收敛性分析及耦合毕奥-萨伐尔三维矩形线圈非均匀背景场的批量扫描。
 
+![COMSOL 6.4 三维感应磁场表面分布云图](figures/fig09_comsol64_3d_surfaces.png)
+
+> **补充图（对应正式排版稿图 3）** COMSOL Multiphysics 6.4 三维表面感应磁异常模量 $|\Delta\mathbf{B}|$（单位 $\text{nT}$）后处理云图：（a）共焦长椭球壳（$\psi = 45^\circ$）；（b）带背部指挥台围壳潜艇（$\psi = 0^\circ$）。
+
 ### 3.2 三维约化磁位与薄层磁屏蔽变分弱形式
 令总磁场强度 $\mathbf{H} = \mathbf{H}_0(\mathbf{r}) - \nabla\phi(\mathbf{r})$，由 $\nabla \cdot (\mu\mathbf{H}) = 0$ 及背景场无散性 $\nabla \cdot (\mu_0\mathbf{H}_0) = 0$，导出含三维铁磁体域 $\Omega_{\text{ferro}}$ 与二维薄壳曲面 $\Gamma_s$（厚度 $d_s$、切向梯度算子 $\nabla_t$）的统一有限元变分方程：
 

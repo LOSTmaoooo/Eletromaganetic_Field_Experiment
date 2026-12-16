@@ -2,7 +2,8 @@
 
 > **电磁场课程论文正式交付仓库（选题 6 —— 六章工科插图定稿版）**
 >
-> - **最终提交文件**：**[Word 课程论文 (.docx)](output/word/电磁场课程论文_六章版_工科插图版.docx)** · **[PDF 终稿预览 (11 页)](output/word/电磁场课程论文_六章版_工科插图版.pdf)** · **[10 幅工科标准 SVG 插图](output/engineering_figures/svg/)**
+> - **最终提交文件**：**[Word 课程论文 (.docx)](output/word/电磁场课程论文_六章版_工科插图版.docx)** · **[PDF 终稿预览 (12 页)](output/word/电磁场课程论文_六章版_工科插图版.pdf)** · **[10 幅工科标准 SVG 插图](output/engineering_figures/svg/)** · **[COMSOL 6.4 三维界面截图](simulation/comsol/screenshots/)**
+> - **版面规格**：六章，共 12 页，含 11 幅图（含 COMSOL 6.4 三维表面云图）、6 张三线表和 12 个编号公式
 > - **学院与班级**：电子信息与通信学院 · 电信创新 2402 班
 > - **小组成员与学号**：朱浩升（`U202413720`）、向宇涵（`U202413697`）、陈侃侃（`U202413682`）、鱼智浩（`U202413700`）、郝子轩（`U202413684`）
 
@@ -14,7 +15,8 @@
 
 | 交付物类别 | 文件链接 | 内容简介 |
 | :--- | :--- | :--- |
-| **课程论文最终提交版 (Word / PDF)** | **[output/word/](output/word/)** | 六章 11 页正式排版定稿，含封面署名与学号、10 幅工科标准插图、6 张三线表与 12 个编号公式 |
+| **课程论文最终提交版 (Word / PDF)** | **[output/word/](output/word/)** | 六章 12 页正式排版定稿，含封面署名与学号、11 幅图（10 幅工科插图 + COMSOL 三维云图）、6 张三线表与 12 个编号公式 |
+| **答辩准备与核心追问速查** | **[docs/DEFENSE_QA.md](docs/DEFENSE_QA.md)** | 数字速记卡、3 个核心答辩追问（约化场、共焦与等厚壳差异、文献对照口径）及常见提问 |
 | **项目交接与提交核对清单** | **[docs/HANDOVER_CHECKLIST.md](docs/HANDOVER_CHECKLIST.md)** | 已完成资产总表、5 分钟环境复验命令与最终交稿前核对事项 |
 | **项目技术研究长稿 (Markdown)** | **[paper/PROJECT_REPORT.md](paper/PROJECT_REPORT.md)** | 含完整解析推导细节、COMSOL 6.4 交叉验证表与 8 幅原始实验对比图 |
 | **全流程教学讲义（理论 + COMSOL + Python）** | **[docs/TEACHING_TUTORIAL.md](docs/TEACHING_TUTORIAL.md)** | 五讲完整教程：物理与坐标系、长椭球拉普拉斯推导、薄壳有限元变分原理、COMSOL 七步实操与代码演练 |
@@ -46,10 +48,11 @@ Eletromaganetic_Field_Experiment/
 ├── configs/
 │   └── default_params.yaml            # 统一物理、几何与测线参数真源 (YAML)
 ├── output/
-│   ├── word/                          # 【正式提交目录】六章版 Word (.docx) 与 11 页终稿 (.pdf)
+│   ├── word/                          # 【正式提交目录】六章版 Word (.docx) 与 12 页终稿 (.pdf)
 │   └── engineering_figures/svg/       # 论文配套 10 幅中文工科标准矢量插图 (Fig01 ~ Fig10.svg)
 ├── docs/
 │   ├── HANDOVER_CHECKLIST.md          # 项目交接与最终提交核对清单
+│   ├── DEFENSE_QA.md                  # 答辩问答准备（数字速记、3 个核心追问与常见提问）
 │   ├── TEACHING_TUTORIAL.md           # 理论推导 + COMSOL + Python 五讲完整教学讲义
 │   ├── PROJECT_PLAN.md                # 项目整体规划书与 6 阶段里程碑记录
 │   ├── theory_specification.md        # 椭球壳静磁感应数学物理模型规范
@@ -64,7 +67,7 @@ Eletromaganetic_Field_Experiment/
 │   ├── evaluation/metrics.py          # RMSE 与相对 L2 误差/差异评估模块
 │   └── visualization/field_plots.py   # 测线曲线与水平面磁异常等值线绘图模块
 ├── simulation/
-│   ├── comsol/                        # 4 套 COMSOL 6.4 (.mph) 模型及 Java 自动批处理脚本
+│   ├── comsol/                        # 4 套 COMSOL 6.4 (.mph) 模型、Java 建模/渲染脚本与软件界面三维截图
 │   └── exported_data/                 # COMSOL 6.4 与 Python 导出的 17 份 CSV 及 experiment_summary.json
 ├── scripts/
 │   ├── run_pipeline.py                # 命令行主入口 (--mode check / --mode all)
@@ -74,7 +77,7 @@ Eletromaganetic_Field_Experiment/
 ├── tests/                             # 9 项理论边值连续性、坐标变换与有限元交叉验证单元测试
 └── paper/
     ├── PROJECT_REPORT.md              # Markdown 版完整项目技术研究报告
-    └── figures/                       # 8 幅 300-DPI 原始实验对比彩图 (fig01 ~ fig08.png)
+    └── figures/                       # 8 幅 300-DPI 实验对比彩图 + 1 幅 COMSOL 6.4 三维云图 (fig01 ~ fig09.png)
 ```
 
 ---
